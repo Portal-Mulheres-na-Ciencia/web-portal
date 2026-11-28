@@ -123,3 +123,19 @@
     padding-inline: var(--esp-2);
   }
 }
+
+/* Telas bem estreitas (até 360 px): links mais juntos para os quatro caberem sem rolagem lateral. */
+@media (max-width: 360px) {
+  .barra {
+    gap: var(--esp-2);
+  }
+
+  .links {
+    gap: 0;
+  }
+
+  .links a {
+    padding-inline: 6px;
+    font-size: 0.8125rem;
+  }
+}

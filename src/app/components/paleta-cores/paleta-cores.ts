@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 interface CorTema {
   nome: string;
@@ -14,15 +15,15 @@ interface GrupoCores {
 }
 
 @Component({
+  imports: [RouterLink],
   selector: 'app-paleta-cores',
-  standalone: true,
   templateUrl: './paleta-cores.html',
   styleUrl: './paleta-cores.css',
 })
 export class PaletaCoresComponent {
   grupos: GrupoCores[] = [
     {
-      titulo: '1. Primárias (Rose)',
+      titulo: '1. Principal (rosa)',
       descricao: 'Cor principal da aplicação, botões principais, destaques ativos.',
       cores: [
         { nome: 'Primary', variavel: '--mat-sys-primary', onVariavel: '--mat-sys-on-primary', descricao: 'Cor principal de ação' },
@@ -43,8 +44,8 @@ export class PaletaCoresComponent {
       ],
     },
     {
-      titulo: '3. Terciárias (Violet)',
-      descricao: 'Cor de contraste e equilíbrio visual definida no tema como Violet. Usada para prêmios e destaques; não confundir com erro.',
+      titulo: '3. Destaques (violeta)',
+      descricao: 'Cor de contraste e equilíbrio visual (violeta). Usada para prêmios e destaques; não confundir com erro.',
       cores: [
         { nome: 'Tertiary', variavel: '--mat-sys-tertiary', onVariavel: '--mat-sys-on-tertiary', descricao: 'Cor terciária (Violet)' },
         { nome: 'On Tertiary', variavel: '--mat-sys-on-tertiary', onVariavel: '--mat-sys-tertiary', descricao: 'Texto sobre Tertiary' },
@@ -53,7 +54,7 @@ export class PaletaCoresComponent {
       ],
     },
     {
-      titulo: '4. Superfícies & Fundos (Surfaces)',
+      titulo: '4. Superfícies e fundos',
       descricao: 'Fundos de páginas, cards, diálogos e níveis de elevação.',
       cores: [
         { nome: 'Surface', variavel: '--mat-sys-surface', onVariavel: '--mat-sys-on-surface', descricao: 'Fundo padrão da aplicação' },
@@ -72,7 +73,7 @@ export class PaletaCoresComponent {
       ],
     },
     {
-      titulo: '5. Bordas & Neutros (Outline)',
+      titulo: '5. Bordas e neutros',
       descricao: 'Linhas divisórias, bordas de cards e campos de formulário.',
       cores: [
         { nome: 'Outline', variavel: '--mat-sys-outline', onVariavel: '--mat-sys-surface', descricao: 'Bordas de destaque e divisórias' },
@@ -80,7 +81,7 @@ export class PaletaCoresComponent {
       ],
     },
     {
-      titulo: '6. Erro & Alerta',
+      titulo: '6. Erro',
       descricao: 'Estados de erro, falha e validação de formulários.',
       cores: [
         { nome: 'Error', variavel: '--mat-sys-error', onVariavel: '--mat-sys-on-error', descricao: 'Cor de erro' },
