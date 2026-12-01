@@ -25,6 +25,16 @@ export const routes: Routes = [
     loadChildren: () => import('./components/admin/admin.routes').then((m) => m.ROTAS_ADMIN),
   },
   {
+    path: 'sobre',
+    title: 'Sobre o projeto',
+    loadComponent: () => import('./components/sobre/sobre').then((m) => m.SobrePage),
+  },
+  {
+    path: 'tipografia',
+    title: 'Tipografia',
+    loadComponent: () => import('./components/tipografia/tipografia').then((m) => m.TipografiaPage),
+  },
+  {
     path: 'cores',
     title: 'Paleta de cores',
     loadComponent: () =>

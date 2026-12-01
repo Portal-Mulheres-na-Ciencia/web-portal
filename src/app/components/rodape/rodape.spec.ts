@@ -28,6 +28,6 @@ describe('RodapeComponent', () => {
 
   it('deve ter links de navegação para as páginas e a área da equipe', () => {
     const links = Array.from(elemento.querySelectorAll('nav a')).map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/', '/cientistas', '/sugerir', '/admin']);
+    expect(links).toEqual(['/', '/cientistas', '/sugerir', '/sobre', '/admin']);
   });
 });

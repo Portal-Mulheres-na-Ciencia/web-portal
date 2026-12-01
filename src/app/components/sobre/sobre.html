@@ -1,0 +1,91 @@
+<header class="topo">
+  <div class="container">
+    <p class="sobretitulo">Sobre o projeto</p>
+    <h1 class="titulo-pagina">Por que <em>mulheres</em> na ciência?</h1>
+    <p class="texto-apoio">
+      O Portal Mulheres na Ciência nasceu do tema da Semana Nacional de Ciência e Tecnologia de 2026,
+      "Ciência Delas – Mulheres na Ciência". Queremos que mais pessoas conheçam cientistas brasileiras e de outros
+      países, entendam o que elas descobriram e se inspirem para seguir o mesmo caminho.
+    </p>
+  </div>
+</header>
+
+<div class="container corpo">
+  <section class="missao-visao" aria-label="Missão e visão">
+    <article class="bloco missao">
+      <mat-icon aria-hidden="true">flag</mat-icon>
+      <h2>Missão</h2>
+      <p>
+        Dar visibilidade às trajetórias, descobertas e prêmios de cientistas brasileiras e de outros países, de um
+        jeito que qualquer pessoa entenda.
+      </p>
+    </article>
+    <article class="bloco visao">
+      <mat-icon aria-hidden="true">explore</mat-icon>
+      <h2>Visão</h2>
+      <p>
+        Ser uma referência simples e confiável para estudantes, professores e o público da SNCT conhecerem e
+        divulgarem mulheres na ciência.
+      </p>
+    </article>
+  </section>
+
+  <section aria-labelledby="titulo-valores">
+    <h2 class="titulo-secao" id="titulo-valores">Valores</h2>
+    <ul class="valores">
+      @for (valor of valores; track valor.nome) {
+        <li>
+          <mat-icon aria-hidden="true">{{ valor.icone }}</mat-icon>
+          <h3>{{ valor.nome }}</h3>
+          <p>{{ valor.texto }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="duas-colunas">
+    <div>
+      <h2 class="titulo-secao">Por que fizemos</h2>
+      <p>
+        Muitas contribuições de mulheres para a ciência foram pouco reconhecidas na época em que aconteceram. Um
+        exemplo está no próprio portal: as imagens de difração de raios X da
+        <a routerLink="/cientista/8">Rosalind Franklin</a> foram decisivas para descobrir a estrutura do DNA.
+      </p>
+      <p>
+        Juntar essas histórias num só lugar, com linguagem simples, ajuda estudantes e professores a encontrar
+        exemplos e mostra que a ciência também é feita por mulheres, aqui no Brasil e no mundo.
+      </p>
+      <p>
+        O portal é o trabalho interdisciplinar do curso de Sistemas de Informação do IFMG Sabará, que une as
+        disciplinas de Banco de Dados I, Engenharia de Software I e Programação Web.
+      </p>
+    </div>
+    <div>
+      <h2 class="titulo-secao">O que o portal oferece</h2>
+      <ul class="oferece">
+        @for (item of oferece; track item.icone) {
+          <li><mat-icon aria-hidden="true">{{ item.icone }}</mat-icon>{{ item.texto }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="equipe" aria-labelledby="titulo-equipe">
+    <h2 class="titulo-secao" id="titulo-equipe">Quem fez</h2>
+    <p class="texto-apoio">Sistemas de Informação · IFMG Sabará · 2026</p>
+    <ul>
+      @for (nome of equipe; track nome) {
+        <li>{{ nome }}</li>
+      }
+    </ul>
+  </section>
+
+  <div class="acoes">
+    <a matButton="filled" routerLink="/cientistas">
+      <mat-icon aria-hidden="true">groups</mat-icon>Conheça as cientistas
+    </a>
+    <a matButton="outlined" routerLink="/sugerir">
+      <mat-icon aria-hidden="true">lightbulb</mat-icon>Sugira uma cientista
+    </a>
+  </div>
+</div>
