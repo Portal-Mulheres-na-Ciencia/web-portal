@@ -1,0 +1,75 @@
+.linha {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    bottom: 1rem;
+    left: calc(1rem - 1px);
+    width: 2px;
+    background: var(--mat-sys-outline-variant);
+  }
+}
+
+.marco {
+  --cor: var(--mat-sys-primary);
+  --fundo: var(--mat-sys-primary-container);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--esp-3);
+  padding-bottom: var(--esp-5);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &.premio {
+    --cor: var(--mat-sys-tertiary);
+    --fundo: var(--mat-sys-tertiary-container);
+  }
+}
+
+.ponto {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--fundo);
+  color: var(--cor);
+  box-shadow: 0 0 0 4px var(--mat-sys-surface-container-lowest);
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.ano {
+  margin: 0.375rem 0 0;
+  color: var(--cor);
+  font: var(--mat-sys-label-large);
+  font-weight: 600;
+}
+
+.tipo {
+  color: var(--mat-sys-on-surface-variant);
+  font-weight: 400;
+}
+
+.titulo {
+  margin: var(--esp-1) 0 0;
+  font: var(--mat-sys-body-medium);
+}
+
+.vazio {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}

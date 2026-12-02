@@ -1,0 +1,42 @@
+<div class="paleta-container">
+  <header class="paleta-header">
+    <p class="sobretitulo">Design system</p>
+    <h1>Paleta de cores</h1>
+    <p>
+      Estas são as cores do tema do portal, definidas em <code>material-theme.scss</code> (principal: <strong>rosa</strong>,
+      destaques: <strong>violeta</strong>). Para as fontes e os tamanhos de texto, veja a página
+      <a routerLink="/tipografia">Tipografia</a>.
+    </p>
+  </header>
+
+  @for (grupo of grupos; track grupo.titulo) {
+    <section class="grupo-secao">
+      <div class="grupo-cabecalho">
+        <h2>{{ grupo.titulo }}</h2>
+        <p>{{ grupo.descricao }}</p>
+      </div>
+
+      <div class="cards-grid">
+        @for (cor of grupo.cores; track cor.variavel) {
+          <div class="cor-card">
+            <!-- Amostra da cor -->
+            <div 
+              class="cor-amostra" 
+              [style.background-color]="'var(' + cor.variavel + ')'"
+              [style.color]="cor.onVariavel ? 'var(' + cor.onVariavel + ')' : '#000'"
+            >
+              <span class="amostra-texto">Aa</span>
+            </div>
+
+            <!-- Detalhes e nome da variável -->
+            <div class="cor-info">
+              <strong class="cor-nome">{{ cor.nome }}</strong>
+              <code class="cor-var">var({{ cor.variavel }})</code>
+              <small class="cor-desc">{{ cor.descricao }}</small>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

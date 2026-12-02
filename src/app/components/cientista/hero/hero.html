@@ -1,0 +1,49 @@
+<section class="hero">
+  <div class="container conteudo">
+    <app-monograma [nome]="cientista().nome" [id]="cientista().id" tamanho="g" />
+
+    <div class="identificacao">
+      <h1 class="titulo">{{ cientista().nome }}</h1>
+
+      <dl class="meta">
+        @if (periodo()) {
+          <div>
+            <dt><mat-icon aria-hidden="true">event</mat-icon><span class="sr-only">Período</span></dt>
+            <dd>{{ periodo() }}</dd>
+          </div>
+        }
+        @if (cientista().nacionalidade) {
+          <div>
+            <dt><mat-icon aria-hidden="true">public</mat-icon><span class="sr-only">Nacionalidade</span></dt>
+            <dd>{{ cientista().nacionalidade }}</dd>
+          </div>
+        }
+        @if (cientista().instituicao) {
+          <div>
+            <dt><mat-icon aria-hidden="true">account_balance</mat-icon><span class="sr-only">Instituição</span></dt>
+            <dd>{{ cientista().instituicao }}</dd>
+          </div>
+        }
+      </dl>
+
+      <ul class="areas" aria-label="Áreas de atuação">
+        @for (area of cientista().areas; track area.id) {
+          <li>
+            <a routerLink="/cientistas" [queryParams]="{ area: area.id }">{{ area.nome }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <button matButton="outlined" type="button" class="compartilhar" (click)="compartilhar()">
+      <mat-icon aria-hidden="true">share</mat-icon>
+      Compartilhar
+    </button>
+  </div>
+
+  <nav class="container secoes" aria-label="Seções do perfil">
+    @for (secao of secoes; track secao.ancora) {
+      <a [routerLink]="[]" [fragment]="secao.ancora">{{ secao.rotulo }}</a>
+    }
+  </nav>
+</section>
