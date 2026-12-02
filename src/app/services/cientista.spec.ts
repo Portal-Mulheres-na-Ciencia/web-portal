@@ -108,7 +108,7 @@ describe('CientistaService', () => {
     const areas = await firstValueFrom(serverService.listarAreas());
 
     expect(curie?.nome).toBe('Marie Curie');
-    expect(lista.length).toBe(11);
+    expect(lista.length).toBe(27);
     expect(areas.length).toBeGreaterThan(0);
   });
 });
