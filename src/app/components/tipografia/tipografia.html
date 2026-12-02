@@ -1,0 +1,91 @@
+<header class="topo">
+  <div class="container">
+    <p class="sobretitulo">Design system</p>
+    <h1 class="titulo-pagina">Tipografia</h1>
+    <p class="texto-apoio">
+      As fontes e os tamanhos de texto usados em todas as telas do portal. Para as cores, veja a página
+      <a routerLink="/cores">Paleta de cores</a>.
+    </p>
+  </div>
+</header>
+
+<div class="container corpo">
+  <section aria-labelledby="titulo-fontes">
+    <h2 class="titulo-secao" id="titulo-fontes">As duas fontes</h2>
+    <div class="fontes">
+      <article class="fonte">
+        <p class="nome-fonte fraunces">Fraunces</p>
+        <p class="descricao">Serifada, com tom de revista científica. Usada em <b>títulos, nomes das cientistas e números de destaque</b>.</p>
+        <p class="amostra-fonte fraunces">{{ alfabeto }}</p>
+        <p class="amostra-fonte fraunces">{{ acentos }}</p>
+        <p class="pesos fraunces"><span style="font-weight: 500">Médio 500</span> <span style="font-weight: 600">Seminegrito 600</span> <em>Itálico</em></p>
+        <code>var(--fonte-titulo)</code>
+      </article>
+      <article class="fonte">
+        <p class="nome-fonte inter">Inter</p>
+        <p class="descricao">Sem serifa, feita para telas. Usada no <b>texto, nos botões e nos formulários</b>.</p>
+        <p class="amostra-fonte inter">{{ alfabeto }}</p>
+        <p class="amostra-fonte inter">{{ acentos }}</p>
+        <p class="pesos inter"><span style="font-weight: 400">Regular 400</span> <span style="font-weight: 500">Médio 500</span> <span style="font-weight: 600">Seminegrito 600</span></p>
+        <code>var(--fonte-texto)</code>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-escala">
+    <h2 class="titulo-secao" id="titulo-escala">Escala de texto</h2>
+    <p class="texto-apoio intro">
+      Os tamanhos vêm do tema do Angular Material (variáveis <code>--mat-sys-*</code>). Use sempre um destes estilos,
+      em vez de escolher um tamanho solto.
+    </p>
+    <ul class="escala">
+      @for (estilo of escala; track estilo.token) {
+        <li>
+          <div class="info">
+            <code>{{ estilo.token }}</code>
+            <span class="uso">{{ estilo.uso }}</span>
+            <span class="medida">{{ medidas()[estilo.token] }}</span>
+          </div>
+          <p
+            #amostra
+            class="exemplo"
+            [attr.data-token]="estilo.token"
+            [style.font]="'var(--mat-sys-' + estilo.token + ')'"
+            [style.font-family]="estilo.titulo ? 'var(--fonte-titulo)' : null"
+          >
+            {{ estilo.exemplo }}
+          </p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="titulo-classes">
+    <h2 class="titulo-secao" id="titulo-classes">Classes prontas</h2>
+    <p class="texto-apoio intro">Definidas em <code>src/styles.css</code> para repetir o mesmo cabeçalho em todas as páginas.</p>
+    <div class="classes">
+      <div class="exemplo-classe">
+        <p class="sobretitulo">Catálogo</p>
+        <p class="titulo-pagina">Cientistas</p>
+        <p class="texto-apoio">Busque pelo nome ou pela instituição e filtre por área.</p>
+      </div>
+      <ul class="lista-classes">
+        <li><code>.sobretitulo</code> texto curto acima do título, em rosa e maiúsculas</li>
+        <li><code>.titulo-pagina</code> título principal da página (Fraunces)</li>
+        <li><code>.titulo-secao</code> título de cada seção</li>
+        <li><code>.texto-apoio</code> parágrafo de introdução, com largura boa para leitura</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-regras">
+    <h2 class="titulo-secao" id="titulo-regras">Regras de uso</h2>
+    <ul class="regras">
+      <li>Fraunces só em títulos, nomes e números de destaque; todo o resto em Inter.</li>
+      <li>No máximo essas duas fontes no site.</li>
+      <li>Nenhum texto menor que o <code>body-small</code>.</li>
+      <li>Linhas de texto longo com no máximo cerca de 68 caracteres (<code>--largura-leitura</code>).</li>
+      <li>Conferir sempre os acentos e os números ao trocar de fonte.</li>
+    </ul>
+  </section>
+</div>

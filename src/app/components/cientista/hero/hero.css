@@ -1,0 +1,114 @@
+.hero {
+  margin-top: var(--esp-4);
+  border-bottom: var(--borda);
+}
+
+.conteudo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--esp-5);
+  padding-block: var(--esp-5) var(--esp-6);
+}
+
+.titulo {
+  margin: 0;
+  font: var(--mat-sys-display-medium);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-5);
+  margin: var(--esp-3) 0 0;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-large);
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+  }
+
+  dt {
+    display: flex;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: var(--mat-sys-outline);
+  }
+}
+
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: var(--esp-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: var(--esp-1) var(--esp-3);
+    border-radius: var(--raio-total);
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+    font: var(--mat-sys-label-large);
+    text-decoration: none;
+    transition: background-color var(--transicao);
+
+    &:hover {
+      background: color-mix(in srgb, var(--mat-sys-secondary-container) 80%, var(--mat-sys-on-secondary-container));
+    }
+  }
+}
+
+.secoes {
+  display: flex;
+  gap: var(--esp-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  a {
+    flex-shrink: 0;
+    padding: var(--esp-3) var(--esp-3);
+    color: var(--mat-sys-on-surface-variant);
+    font: var(--mat-sys-label-large);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition:
+      color var(--transicao),
+      border-color var(--transicao);
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:hover {
+      color: var(--mat-sys-primary);
+      border-color: var(--mat-sys-primary);
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .compartilhar {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,18 @@
+@if (itens().length) {
+  <ol class="linha">
+    @for (item of itens(); track $index) {
+      @let premio = isPremioRecebido(item);
+      <li class="marco" [class.premio]="premio">
+        <span class="ponto" aria-hidden="true">
+          <mat-icon>{{ premio ? 'trophy' : 'science' }}</mat-icon>
+        </span>
+        <div>
+          <p class="ano">{{ item.ano }} · <span class="tipo">{{ premio ? 'Prêmio' : 'Contribuição' }}</span></p>
+          <p class="titulo">{{ isPremioRecebido(item) ? item.premio.nome : item.titulo }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+} @else {
+  <p class="vazio">Nenhum marco cadastrado ainda.</p>
+}

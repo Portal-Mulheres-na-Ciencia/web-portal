@@ -1,0 +1,144 @@
+.topo {
+  padding-block: clamp(var(--esp-6), 5vw, var(--esp-7)) var(--esp-5);
+  border-bottom: var(--borda);
+
+  .titulo-pagina {
+    margin-bottom: var(--esp-2);
+  }
+
+  a {
+    color: var(--mat-sys-primary);
+  }
+}
+
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-7);
+  padding-block: var(--esp-6) var(--esp-8);
+}
+
+code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--mat-sys-surface-container);
+  font-size: 0.875em;
+}
+
+.intro {
+  margin-bottom: var(--esp-4);
+}
+
+.fontes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--esp-4);
+}
+
+.fonte {
+  padding: var(--esp-5);
+  border: var(--borda);
+  border-radius: var(--raio-m);
+  background: var(--mat-sys-surface-container-lowest);
+
+  p {
+    margin: 0 0 var(--esp-3);
+  }
+}
+
+.fraunces {
+  font-family: var(--fonte-titulo);
+}
+
+.inter {
+  font-family: var(--fonte-texto);
+}
+
+.nome-fonte {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.descricao {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.amostra-fonte {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.pesos span,
+.pesos em {
+  margin-right: var(--esp-3);
+}
+
+.escala {
+  margin: 0;
+  padding: 0;
+  border-top: var(--borda);
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--esp-4);
+    align-items: center;
+    padding: var(--esp-4) 0;
+    border-bottom: var(--borda);
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+
+  code {
+    align-self: flex-start;
+    color: var(--mat-sys-primary);
+    font-weight: 600;
+  }
+}
+
+.exemplo {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--esp-5);
+  align-items: start;
+}
+
+.exemplo-classe {
+  padding: var(--esp-5);
+  border: 1px dashed var(--mat-sys-outline-variant);
+  border-radius: var(--raio-m);
+
+  .titulo-pagina {
+    margin-bottom: var(--esp-2);
+  }
+}
+
+.lista-classes,
+.regras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0;
+  padding-left: var(--esp-5);
+  font: var(--mat-sys-body-large);
+}
+
+@media (max-width: 600px) {
+  .escala li {
+    grid-template-columns: 1fr;
+    gap: var(--esp-2);
+  }
+}
